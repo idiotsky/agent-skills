@@ -1,6 +1,6 @@
 # continue-plan
 
-Shared agent skill for delivering a specification in reviewable slices: it resumes one slice from a repository plan, or creates a sliced plan when explicitly asked. [SKILL.md](SKILL.md) defines the shared state rules and directs agents to [planning](references/planning.md), [execution](references/execution.md) and [parallel work](references/parallel-work.md) as needed. This README is for people; agents do not need it.
+Shared agent skill for delivering a specification in reviewable slices: it resumes one slice from a repository plan, or creates a sliced plan when explicitly asked. [SKILL.md](SKILL.md) chooses the workflow and directs agents to [planning](references/planning.md), [execution](references/execution.md) or [translations](references/translations.md). Execution refers to [parallel work](references/parallel-work.md) when needed. This README is for people; agents do not need it.
 
 ## Use
 
@@ -8,7 +8,21 @@ Shared agent skill for delivering a specification in reviewable slices: it resum
 - Claude Code: `/continue-plan [plan path or filename fragment]`.
 - Either agent also picks the skill up from requests such as "continue the multi-tab plan".
 
-Every new plan gets a Simplified Chinese translation (`<plan>.zh-CN.md`) that the skill keeps in sync with the authoritative English plan. Other project rules (plan location, further translations, commit requirements, quality gates) stay in each repository's `AGENTS.md`; this skill does not replace them.
+Project rules (plan location, commit requirements, quality gates) stay in each repository's `AGENTS.md`; this skill does not replace them.
+
+## Plan languages
+
+Plans are written in English, which is always authoritative. To also get translations of every new plan, add one line to a repository's `AGENTS.md` or `CLAUDE.md`:
+
+```markdown
+continue-plan translations: zh-CN, ja
+```
+
+Put the line in your global instructions (`~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md`) to make it your default everywhere. A repository's line overrides the global one, and `none` means English only. Without a line, only the English plan is created.
+
+- Each translation is saved beside the plan as `<plan>.<tag>.md` and updated before each handoff or commit.
+- The setting applies to new plans. For an existing plan, ask the agent to "add Japanese to this plan"; delete a translation file to stop maintaining it.
+- Make changes of substance in the English plan. The agent asks before carrying over a change it finds only in a translation.
 
 ## Install
 

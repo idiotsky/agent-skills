@@ -1,8 +1,12 @@
-# Planning (Only When Requested)
+# Plan a specification
 
-Use this section only when the user explicitly asks for a plan. Read the specification and resolve open behavior, compatibility and data decisions. Split by observable, independently verifiable outcomes. Technical prerequisites are valid slices when they name the dependency they unblock, independent verification and rollback. Avoid empty layers or placeholder infrastructure.
+Read the specification. Ask about an open decision only when several behaviors are plausible, none is an obvious default, and a wrong guess would be costly to a public contract, stored data, compatibility or the slicing. If it stays unanswered, still write the plan: record it in the affected slice's Decisions as `Open:` with a proposed answer, and do not start that slice until it is resolved. Never present a proposal as approved. For other gaps, choose the simplest behavior consistent with the specification and record it in Decisions as `Assumed:`; these do not block.
 
-Put the plan next to its specification. Use a `-Plan.md` suffix, preserving existing project conventions. Adjust relative links to the plan's actual directory. Record scope, references, dependencies and acceptance criteria per slice; keep workflow steps here rather than copying them into plans. Specify whether delivery requires a commit, following project rules. Use a short slice tag for commit discovery; do not record a commit's own hash in its contents.
+Split by observable, independently verifiable outcomes. A technical prerequisite is a valid slice when it names the dependency it unblocks, its independent verification and its rollback. Avoid empty layers and placeholder infrastructure.
+
+Put the plan next to its specification and follow existing plan naming; otherwise replace a `-Spec` suffix with `-Plan`, or append `-Plan`: `Export-Spec.md` becomes `Export-Plan.md`. Adjust relative links to the plan's directory. Beyond the template's one-line pointer, do not copy workflow steps into the plan.
+
+For `Delivery`, state the project's completion and commit requirements; if it has none, use one commit per slice. Use one short slice tag for the whole plan; commit subjects carry it. Do not record a commit's own hash in its contents.
 
 ```markdown
 # <Title> — Implementation Plan
@@ -10,11 +14,9 @@ Put the plan next to its specification. Use a `-Plan.md` suffix, preserving exis
 Spec: [<Title>](<spec-file>.md)
 Status: pending
 Slice tag: `<tag>`
-Delivery: <project-required completion and commit requirements>
+Delivery: <completion and commit requirements>
 
-## How to Continue
-
-Use the shared continue-plan skill; resume one slice or outstanding closeout under project instructions.
+Use the shared continue-plan skill to resume one slice or outstanding closeout.
 
 ## Slices
 
@@ -26,7 +28,6 @@ Use the shared continue-plan skill; resume one slice or outstanding closeout und
 
 - Scope / exclusions:
 - Spec refs:
-- Depends on:
 - Acceptance criteria: Given ..., when ..., then ...
 - Decisions:
 - Verification:
@@ -34,6 +35,6 @@ Use the shared continue-plan skill; resume one slice or outstanding closeout und
 - Carry-over:
 ```
 
-Create the plan's Chinese translation as described in "Plan and State", opening with a note that links the English plan and states that it is authoritative.
+Take the plan's languages from the first of these that exists: the user's request, a `continue-plan translations:` line in project instructions, the same line in the user's global instructions. If there is none, or the value is `none`, create only the English plan without asking. Otherwise read [Translations](translations.md) and create them.
 
-Present the plan for review, commit only when authorized, and stop before implementation unless the user requested it too.
+Present the plan for review, listing open decisions and assumptions.
