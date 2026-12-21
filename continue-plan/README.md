@@ -6,9 +6,18 @@ Shared agent skill for delivering a specification in reviewable slices: it resum
 
 - Codex: `$continue-plan [plan path or filename fragment]`.
 - Claude Code: `/continue-plan [plan path or filename fragment]`.
-- Either agent also picks the skill up from requests such as "continue the multi-tab plan".
+- Either agent also picks the skill up from requests such as "continue the multi-tab plan" or "plan docs/Export-Spec.md".
 
 Project rules (plan location, commit requirements, quality gates) stay in each repository's `AGENTS.md`; this skill does not replace them.
+
+## Plans
+
+A plan is created only when you ask for one.
+
+- The plan is saved beside its specification as `Export-Plan.md`. A plan covering only part of the specification names that part, such as `Export-Api-Plan.md`, so other parts can have their own plans.
+- A specification outside the repository is first copied into the project's documentation folder (`docs/` by default). Maintain that copy from then on.
+- Each slice is small enough for one session and one review. It lists acceptance criteria and its planned `Checks`; `Verification` and `Resume` stay empty until the slice is worked on.
+- Gaps in the specification are recorded in each slice's Decisions. An `Open:` question blocks its slices until you answer it; an `Assumed:` choice does not. When presenting the plan, the agent lists each open question with every slice it blocks.
 
 ## Plan languages
 
