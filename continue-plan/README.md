@@ -16,7 +16,7 @@ A plan is created only when you ask for one.
 
 - The plan is saved beside its specification as `Export-Plan.md`. A plan covering only part of the specification names that part, such as `Export-Api-Plan.md`, so other parts can have their own plans.
 - A specification outside the repository is first copied into the project's documentation folder (`docs/` by default). Maintain that copy from then on.
-- Each slice is small enough for one session and one review. It lists acceptance criteria and its planned `Checks`; `Verification` and `Resume` stay empty until the slice is worked on.
+- Each slice is small enough for one session and one review. It lists acceptance criteria and its planned `Checks`; `Verification` and `Resume` stay empty until the slice is worked on. A slice does not break what an earlier slice delivered, unless its scope says what stops working and which slice restores it.
 - Gaps in the specification are recorded in each slice's Decisions. An `Open:` question blocks its slices until you answer it; an `Assumed:` choice does not. When presenting the plan, the agent lists each open question with every slice it blocks.
 
 ## Plan languages

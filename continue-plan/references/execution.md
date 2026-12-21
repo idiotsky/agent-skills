@@ -9,7 +9,7 @@
 
 ## Read what the slice needs
 
-Read a plan of up to about 150 lines whole. In a longer one, read the header, the slice table, the next unfinished slice, and the scope, decisions and Carry-over of the slices it depends on directly. Search the rest for `Resume` and `Carry-over` entries with content; open other finished slices only when one of those, or the code, points to them.
+Read a plan of up to about 150 lines whole. In a longer one, read everything before the first slice's section, including the header, the slice table and any shared notes, then the next unfinished slice, and the scope, decisions and Carry-over of the slices it depends on directly. Search the rest for `Resume` and `Carry-over` entries with content; open other finished slices only when one of those, or the code, points to them.
 
 If translation files (`<plan>.<language tag>.md`) sit beside the plan, read [Translations](translations.md) now and follow its sync rules.
 
