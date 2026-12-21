@@ -2,19 +2,40 @@
 
 ## Locate the plan
 
-Locate the plan in the current repository:
+1. Use an explicit plan path first. Report a missing path rather than silently choosing another plan. If the path is a translation, use the English plan beside it and say so.
+2. Otherwise match `*-plan.md` case-insensitively, at any depth, in the documentation locations named by project instructions, falling back to `Docs/` or `docs/`. Deduplicate paths that resolve to the same file and apply any supplied filename fragment. Files such as `*-plan.ja.md` are translations, not candidates.
+3. Search the candidates for their `Status:` lines and slice tables instead of opening each file. Skip plans whose header declares `Status: done`, unless given by explicit path. Judge a plan without that line by its slice statuses and add the line when next editing it.
+4. Accept existing layouts and missing optional fields, provided scope, dependencies and acceptance criteria are identifiable. If several plans are actionable, show each one's next slice or closeout and ask which to use. If none is, report which are complete, unusable or absent, then stop.
 
-1. Use an explicit plan path first. Report a missing path rather than silently choosing another plan.
-2. Otherwise discover plans in the documentation locations named by project instructions, falling back to `Docs/` or `docs/`. Match `*-plan.md` case-insensitively, including files directly in those directories and subdirectories, and deduplicate paths that resolve to the same file. Filter by any supplied filename fragment. Translations such as `*-plan.zh-CN.md` are not candidates; read and maintain them when the plan or project instructions require it. Exclude discovered plans whose header declares `Status: done`; if every match is excluded, report the completed plans that matched instead of reporting no plan. An explicit plan path is never excluded.
-3. Read candidate slice status and any outstanding handoff. Accept existing layouts and missing optional fields; require enough information to identify scope, dependencies and acceptance criteria. Report unusable plans separately from completed ones.
-4. Inspect relevant working-tree changes and slice history before declaring a plan complete. Legacy `done` entries may still have outstanding closeout. If several plans are actionable, show their next slice or closeout and ask which to use. If none is actionable, distinguish complete, unusable and absent plans, then stop.
+## Read what the slice needs
 
-## Resume One Slice
+Read a plan of up to about 150 lines whole. In a longer one, read everything before the first slice's section, including the header, the slice table and any shared notes, then the next unfinished slice, and the scope, decisions and Carry-over of the slices it depends on directly. Search the rest for `Resume` and `Carry-over` entries with content; open other finished slices only when one of those, or the code, points to them.
 
-1. **Reorient.** Confirm repository and branch. Read applicable instructions, the plan, referenced specifications, staged and unstaged diffs, relevant untracked files and slice history. Use `git log --oneline --fixed-strings --grep "<slice tag>"` when a tag exists. An unborn repository or uncommitted `in progress` slice is not itself a discrepancy. Preserve unrelated changes. Resolve earlier outstanding closeout before selecting the first unfinished slice; verify its dependencies. Ask when conflicting scope, unexplained state or unmet dependencies prevent safe continuation.
-2. **Define success.** State the selected slice's objective, assumptions, exclusions, affected files/contracts, acceptance criteria and verification approach. Proceed within existing authorization; wait only for unresolved decisions or an explicit project confirmation gate. Inspect actual code, toolchain, scripts and configuration rather than inheriting another project's commands. Use bounded read-only exploration when useful.
-3. **Implement.** Mark the slice `in progress`. Follow project TDD requirements for behavior changes, one observable criterion at a time. Use risk-appropriate document, configuration or visual checks for other work. Record decisions as they are made. When requirements change, identify affected current, later and previously completed slices; resolve behavioral/data/compatibility decisions, then synchronize the specification, dependencies and plan. Reopen affected completed work when necessary; preserve its historical results.
-4. **Verify and review.** Run checks required by the project and affected contracts. Follow project independent-review thresholds; give reviewers requirements, exact diff scope and actual verification results. Fix actionable findings and rerun affected checks. If a prerequisite is unavailable, continue independent useful work, but keep unmet acceptance or mandatory gates unfinished. Record blocker, impact, unverified scope and next action; never substitute unit/simulated evidence for required browser, database or external verification.
-5. **Deliver or hand off.** Inspect the final diff, update required user/contract documentation, and record results and remaining work. Follow the completion report required by the project. Commit only with explicit user authorization; existing authorization remains valid. Stage explicit paths belonging to this slice, including its plan and required translations, and preserve unrelated staged changes. For overlapping staged work, isolate the slice before committing. Use the plan's slice tag in the subject when specified. Apply the completion rule in the skill entry point; otherwise keep `in progress` and write Resume. Stop without starting the next slice.
+If translation files (`<plan>.<language tag>.md`) sit beside the plan, read [Translations](translations.md) now and follow its sync rules.
 
-Before an interruption or a long-session handoff, persist decisions, actual check results, remaining work, blockers and the next action. A fresh session must be able to resume from repository artifacts without conversation history.
+## Resume one slice
+
+1. **Reorient.** Check the branch, staged and unstaged diffs, relevant untracked files and the referenced specification. `git log --oneline --fixed-strings --grep "<slice tag>"` finds the plan's commits. Git shows what changed, not that acceptance criteria pass. An unborn repository or an uncommitted `in progress` slice is not itself a discrepancy. Finish earlier outstanding closeout first, including on `done` slices, except an unanswered translation question, which does not block; then select the first unfinished slice and verify its dependencies. Check recorded findings and Carry-over against the actual code. Ask when conflicting scope, unexplained state, unmet dependencies or an open decision prevent safe continuation.
+2. **Define success.** Tell the user which slice you are starting and how you will verify it, in a line or two; add only assumptions or exclusions the plan lacks. Wait only for unresolved decisions or an explicit project confirmation gate. Take commands from this project's toolchain, scripts and configuration.
+3. **Implement.** Set the slice, and the plan if still `pending`, to `in progress`. Follow the project's test-first requirements, one observable criterion at a time; use checks suited to the risk for documents, configuration and visual work. Record decisions as they are made; approved behavior or contract changes also belong in the specification. When requirements change, identify affected slices, resolve behavior, data and compatibility decisions, then synchronize the specification and plan. Reopen affected completed slices and preserve their historical results.
+4. **Verify and review.** Run the slice's planned Checks and those required by the project and affected contracts. Follow the project's review requirements, giving reviewers the requirements, exact diff scope and actual results; if it has none, review the final diff yourself and record it as a self-review. Fix actionable findings and rerun affected checks. If a prerequisite is unavailable, continue independent work but leave the unmet acceptance unfinished; never substitute unit or simulated evidence for required browser, database or external verification.
+5. **Close or hand off.** Update required user and contract documentation and the slice's records, apply the status rules below, then synchronize translations. When committing, stage only paths belonging to this slice, including the plan and its translations, preserve unrelated staged changes, and put the slice tag in the subject. Follow any completion report the project requires. Stop without starting the next slice.
+
+Prefer sequential slices. Before considering parallel sessions, read [Parallel work](parallel-work.md).
+
+## Status rules
+
+Statuses are `pending`, `in progress` and `done`.
+
+- **Slice `done`:** acceptance criteria, required checks and review pass, and delivery is complete.
+- **Delivery** requires a commit unless the user, the project or the plan's `Delivery` line says otherwise. Keep verified work `in progress` while awaiting authorization. Once authorized, set `done`, clear Resume and synchronize translations in the same commit as the implementation. If the commit fails, restore `in progress` and record the outstanding closeout.
+- **Plan `done`:** set only in the change that completes the last slice with no closeout outstanding, because discovery skips `done` plans. Return it to `in progress` when a slice is added or reopened.
+
+## Slice records
+
+Before stopping for any reason, make the records sufficient for a fresh session without this conversation. Accept equivalent existing fields.
+
+- **Decisions:** decisions and reasons.
+- **Verification:** actual commands, results and review outcome; unverified scope with reasons. Separate historical evidence from checks run now, and rerun affected checks after later changes.
+- **Resume:** remaining work, blockers and their impact, and the next concrete action. Clear when closeout is complete.
+- **Carry-over:** constraints or work for later slices.
