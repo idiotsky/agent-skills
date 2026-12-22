@@ -1,12 +1,16 @@
 # continue-plan
 
-Shared agent skill for delivering a specification in reviewable slices: it resumes one slice from a repository plan, or creates a sliced plan when explicitly asked. [SKILL.md](SKILL.md) chooses the workflow and directs agents to [planning](references/planning.md), [execution](references/execution.md) or [translations](references/translations.md). Execution refers to [parallel work](references/parallel-work.md) when needed. This README is for people; agents do not need it.
+Shared agent skill for delivering a specification in reviewable slices: it resumes one slice from a repository plan, or creates a sliced plan when explicitly asked. [SKILL.md](SKILL.md) chooses the workflow and directs agents to [planning](references/planning.md), [execution](references/execution.md) or [translations](references/translations.md). This README is for people; agents do not need it.
 
 ## Use
 
 - Codex: `$continue-plan [plan path or filename fragment]`.
 - Claude Code: `/continue-plan [plan path or filename fragment]`.
 - Either agent also picks the skill up from requests such as "continue the multi-tab plan" or "plan docs/Export-Spec.md".
+
+Each run finishes any outstanding closeout, then one slice. Ask for several slices to get more. The agent asks before committing; permission covers the slices you name, otherwise the current one. For standing permission, say so in your global or project instructions.
+
+Plans are found anywhere in the repository by the `-plan.md` ending, except in ignored files.
 
 Project rules (plan location, commit requirements, quality gates) stay in each repository's `AGENTS.md`; this skill does not replace them.
 
