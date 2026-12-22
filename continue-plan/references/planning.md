@@ -1,8 +1,10 @@
 # Plan a specification
 
-This file is sufficient for planning. Do not open the execution rules or the README; open the translation rules only if the languages paragraph below calls for them.
+Do not open the README, or the execution rules unless implementation was also requested; open the translation rules only if the languages paragraph below calls for them.
 
-Read the specification. Ask about an open decision only when several behaviors are plausible, none is an obvious default, and a wrong guess would be costly to a public contract, stored data, compatibility or the slicing. If it stays unanswered, still write the plan: record it in the affected slice's Decisions as `Open:` with a proposed answer, and do not start that slice until it is resolved. Never present a proposal as approved. For other gaps, choose the simplest behavior consistent with the specification and record it in Decisions as `Assumed:`; these do not block.
+Read the specification. Before slicing, inspect the code it affects: existing behavior, constraints, test setup and any existing plan for it. Base slices and Checks on what you find. If a plan already covers the same scope, ask whether to update it instead of creating another.
+
+Ask about an open decision only when several behaviors are plausible, none is an obvious default, and a wrong guess would be costly to a public contract, stored data, compatibility or the slicing. If it stays unanswered, still write the plan: record it in the affected slice's Decisions as `Open:` with a proposed answer, and do not start that slice until it is resolved. Never present a proposal as approved. For other gaps, choose the simplest behavior consistent with the specification and record it in Decisions as `Assumed:`; these do not block.
 
 Split by observable, independently verifiable outcomes. A technical prerequisite is a valid slice when it names the dependency it unblocks, its independent verification and its rollback. Avoid empty layers and placeholder infrastructure. Size each slice so that one session can implement it and one review can cover it; split a slice that bundles separately verifiable features. A slice must not break behavior an earlier slice delivered; if that is unavoidable, state in its scope what stops working and which slice restores it.
 

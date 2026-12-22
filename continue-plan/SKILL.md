@@ -15,10 +15,12 @@ Pick one row. In one parallel batch, read its reference, any project instruction
 
 | Request | Read | Stop after |
 |---|---|---|
-| Plan a specification, only when explicitly asked | [Planning](references/planning.md) | Presenting the plan, unless implementation was also requested |
-| Continue a plan, start a slice or finish closeout | [Execution](references/execution.md) | One slice or its outstanding closeout |
+| Plan a specification, only when explicitly asked | [Planning](references/planning.md) | Presenting the plan; if implementation was also requested, then follow Execution |
+| Continue a plan, start a slice or finish closeout | [Execution](references/execution.md) | Outstanding closeout, then one slice; closeout alone if only that was requested |
 | Add or update a plan's translation | [Translations](references/translations.md) | The translation; start no slice |
 
-Commit or publish only with explicit user authorization; authorization already given remains valid. A project or plan rule that slices are delivered as commits is a delivery requirement, not authorization.
+Do several slices only when the user asks, closing each before starting the next.
+
+Commit or publish only with explicit user authorization. It covers the slices the user named, otherwise only the current one, and carries into a new session only through standing user or project instructions that permit committing without asking. A project or plan rule that slices are delivered as commits is a delivery requirement, not authorization.
 
 Plans are written in English, which is always authoritative. Translations are optional; the references say when to read their rules.
