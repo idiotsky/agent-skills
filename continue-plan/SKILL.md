@@ -9,6 +9,10 @@ Deliver a specification in reviewable slices. The specification owns behavior; t
 
 Resolve `references/` links against this skill's directory, links inside a project document against that document's directory, and all other project paths against the repository root.
 
+## Locate the specification or plan
+
+Use an explicit path first. If it is missing, report it and stop. Otherwise search the locations the project specifies for that document, or `docs/` by default. If no match is found there, search the whole repository. Apply the requested name or filename fragment before deciding whether to search further. Skip ignored files. If several specifications match, ask which one to use.
+
 ## Choose the workflow
 
 Pick one row. In one parallel batch, read its reference, any project instructions not already loaded, and the plan or specification if its path is known.

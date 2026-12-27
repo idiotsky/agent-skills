@@ -2,13 +2,13 @@
 
 Do not open the README, or the execution rules unless implementation was also requested; open the translation rules only if the languages paragraph below calls for them.
 
-Read the specification. Before slicing, inspect the code it affects: existing behavior, constraints, test setup and any existing plan for it. Base slices and Checks on what you find. If a plan already covers the same scope, ask whether to update it instead of creating another.
+Locate the specification using the search order in SKILL.md and read it. Before slicing, inspect the code it affects: existing behavior, constraints, test setup and any existing plan for it. Base slices and Checks on what you find. If a plan already covers the same scope, ask whether to update it instead of creating another.
 
 Ask about an open decision only when several behaviors are plausible, none is an obvious default, and a wrong guess would be costly to a public contract, stored data, compatibility or the slicing. If it stays unanswered, still write the plan: record it in the affected slice's Decisions as `Open:` with a proposed answer, and do not start that slice until it is resolved. Never present a proposal as approved. For other gaps, choose the simplest behavior consistent with the specification and record it in Decisions as `Assumed:`; these do not block.
 
 Split by observable, independently verifiable outcomes. A technical prerequisite is a valid slice when it names the dependency it unblocks, its independent verification and its rollback. Avoid empty layers and placeholder infrastructure. Size each slice so that one session can implement it and one review can cover it; split a slice that bundles separately verifiable features. A slice must not break behavior an earlier slice delivered; if that is unavoidable, state in its scope what stops working and which slice restores it.
 
-Put the plan next to its specification. If the specification is outside the repository, first copy it into the project's documentation location, falling back to `docs/`, and tell the user that the copy is now the one to maintain.
+Put the plan next to its specification in the repository.
 
 Follow existing plan naming; otherwise replace a `-Spec` suffix with `-Plan`, or append `-Plan`: `Export-Spec.md` becomes `Export-Plan.md`. When the plan covers only part of the specification, add that part to the name, such as `Export-Api-Plan.md`, so that other parts can have their own plans. Adjust relative links to the plan's directory. Beyond the template's one-line pointer, do not copy workflow steps into the plan.
 
