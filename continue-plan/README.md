@@ -34,7 +34,7 @@ continue-plan translations: zh-CN, ja
 Put the line in your global instructions (`~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md`) to make it your default everywhere. A repository's line overrides the global one, and `none` means English only. Without a line, only the English plan is created.
 
 - Each translation is saved beside the plan as `<plan>.<tag>.md` and updated before each handoff or commit.
-- The setting applies to new plans. For an existing plan, ask the agent to "add Japanese to this plan"; delete a translation file to stop maintaining it.
+- The setting applies to new plans. For an existing plan, ask the agent to "add Simplified Chinese to this plan"; delete a translation file to stop maintaining it.
 - Make changes of substance in the English plan. The agent asks before carrying over a change it finds only in a translation.
 
 ## Install

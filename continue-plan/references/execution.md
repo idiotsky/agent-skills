@@ -3,7 +3,7 @@
 ## Locate the plan
 
 1. Use an explicit plan path first. Report a missing path rather than silently choosing another plan. If the path is a translation, use the English plan beside it and say so.
-2. Otherwise list `*-plan.md` files across the repository, case-insensitively and excluding ignored files: `git ls-files -co --exclude-standard -- ':(icase,glob)**/*-plan.md'` from the root. Also check documentation locations named by project instructions. Deduplicate paths that resolve to the same file and apply any supplied filename fragment. Files such as `*-plan.ja.md` are translations, not candidates.
+2. Otherwise list `*-plan.md` files across the repository, case-insensitively and excluding ignored files: `git ls-files -co --exclude-standard -- ':(icase,glob)**/*-plan.md'` from the root. Also check documentation locations named by project instructions. Deduplicate paths that resolve to the same file and apply any supplied filename fragment. Files such as `*-plan.zh-CN.md` are translations, not candidates.
 3. Search the candidates for their `Status:` lines and slice tables instead of opening each file. Skip plans whose header declares `Status: done`, unless given by explicit path. Judge a plan without that line by its slice statuses and add the line when next editing it.
 4. Accept existing layouts and missing optional fields, provided scope, dependencies and acceptance criteria are identifiable. If several plans are actionable, show each one's next slice or closeout and ask which to use. If none is, report which are complete, unusable or absent, then stop.
 
