@@ -20,7 +20,7 @@ InvalidOperationException exception = await Assert.ThrowsAsync<InvalidOperationE
 ## Initializers
 
 - An object initializer goes on one line when the whole object creation fits on the line where it starts; do not break after `=` only to make it fit. Otherwise every member goes on its own line, never two on one line.
-- A multi-line object or collection initializer ends its last entry with a comma, like every other entry.
+- When entries are on their own lines, end the last entry of an object, collection or array initializer, collection expression, `enum` or `switch` expression with a comma, like every other entry. Omit the trailing comma in single-line forms; C# does not allow one in argument or parameter lists.
 - For multi-line initializers in assignments and declarations, keep `new()` on the `=` line with braces under `new`. Move `new()` to the next line indented four spaces only if alignment would exceed 120 characters or wrap an otherwise single-line member. Keep those members on one line and braces under `new`.
 - Rider exception: when `new()` (or an explicit constructor required for chaining) occupies its own line and chained calls start on separate lines after `}`, indent the entire initializer and chain four more spaces. A same-line call like `}.Build();` does not change alignment.
 
@@ -50,7 +50,7 @@ InvalidOperationException exception = await Assert.ThrowsAsync<InvalidOperationE
 
 ## Collections and strings
 
-- When a collection expression does not fit on the `=` line, put it on the next line, indented four spaces, if it fits there. Otherwise put `[` and `]` on their own lines at the declaration's indent, with the elements or the `..` spread indented four spaces.
+- When a collection expression does not fit on the `=` or `=>` line, put it on the next line, indented four spaces, if it fits there. Otherwise put `[` and `]` on their own lines at the declaration's indent, with one element or `..` spread per line, indented four spaces.
 - A collection value inside an entry is a collection expression too: `{ "AUS Eastern Standard Time", ["Australia/Sydney", "Australia/Melbourne"] },` on one line when it fits; otherwise put `{`, the key, the value and `}` on their own lines, and when the value itself does not fit, put `[` and `]` on their own lines with one element per line.
 - For a multi-line raw string in a declaration or assignment, put the opening `"""` on the next line, indented four spaces. Align the content and closing `"""` with the opening delimiter, preserving significant whitespace.
 - Split long strings into literal or interpolated operands only, with trailing `+`. Align continuations under the first operand (Rider binary expression alignment). If that exceeds 120 characters, break after `=` and put each operand on its own line indented four spaces.

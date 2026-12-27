@@ -6,6 +6,7 @@
 - Make a new class `static` when it can be; otherwise make it `sealed` unless it is designed to be inherited. Do not change existing public classes this way without checking for inheritors and external consumers.
 - Prefer method groups for lambdas that only forward a call when overload resolution, receiver evaluation and execution semantics remain unchanged. Invoke extension methods on their receiver.
 - Use explicit `StringComparison` or `StringComparer` values when comparison semantics matter. Prefer ordinal comparisons for non-linguistic identifiers and culture-aware comparisons for user-facing text.
+- Prefer property patterns and logical patterns (`and`, `or`, `not`) for multiple conditions on the same object when they improve readability and preserve behavior, including null handling. Group related checks in one property pattern where possible. Use direct access for a single Boolean flag.
 - Keep `await` out of conditions: await on a separate line, store the result in a meaningfully named local, then evaluate the condition. Preserve short-circuit behavior by nesting the awaited call where needed.
 - Build strings with `$""` interpolation: a variable or expression goes in a hole, never next to `+`. Arithmetic `+` is unaffected.
 
