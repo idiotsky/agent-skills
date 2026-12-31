@@ -13,7 +13,7 @@
 ## Types and collections
 
 - Use explicit local types, including built-in types. Use `var` only when the type cannot be named explicitly, such as an anonymous type.
-- Write the type once. For non-collection types, use target-typed `new` where the declared language version supports it, as in `StringBuilder text = new();`.
+- Write the type once. For non-collection types, use target-typed `new` where the declared language version supports it, as in `StringBuilder text = new();`. The same applies to elements of a collection whose declaration names the type, as in `IList<Sorter> sorters = [new("Name", SortDirection.Asc)];`.
 - Collections use collection expressions: `List<string> names = [];`, `HashSet<string> seen = [with(StringComparer.Ordinal)];` for a constructor argument such as a comparer, `[a, b]` for elements, and `[.. query]` instead of a trailing `.ToList()` or `.ToArray()`. Use syntax supported by the declared language version. Preserve constructor arguments and semantics when a collection expression cannot express them.
 - An empty dictionary is `Dictionary<string, int> counts = [];`; one with initial entries uses target-typed `new()` with a collection initializer, one `{ key, value }` pair per line. Use an index initializer such as `["Apple"] = 1` only when overwriting an existing value is intentional.
 - Use collection expressions for collection values inside dictionary entries too.

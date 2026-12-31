@@ -30,6 +30,7 @@ Before editing, check the applicable `.editorconfig`, project files and imported
 - Parameterize queries and define transaction boundaries.
 - Name test methods `MethodName_WhenCondition_ExpectedBehavior`. Use the exact name of the method under test, preserving its `Async` suffix when present. Use `Constructor` for constructor tests. A test being asynchronous does not itself require an `Async` suffix.
 - Write the condition and expected behavior in PascalCase. Use verbs such as `Returns`, `Throws`, `Creates`, `Updates`, `Persists` and `Rejects`.
+- With Moq, pass an expected collection directly in `Setup` and `Verify`, as in `Setup(e => e.LoadAsync(ids))`, not through `It.Is` with `SequenceEqual`; Moq compares collection arguments element by element, in order. Declare the collection as a local first, because an expression tree cannot contain a collection expression.
 
 ## Windows and Linux verification
 
